@@ -32,7 +32,7 @@ function logoutUser(event) {
     sessionStorage.removeItem("pendingLoginEmail");
 
     // Redirect to login page
-    window.location.replace("/frontend/pages/login.html");
+    window.location.replace("/pages/login.html");
 }
 
 // Attach logout to buttons and links

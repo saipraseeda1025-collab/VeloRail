@@ -1,0 +1,7 @@
+/* React application shell. Existing VeloRail page styles are loaded per route. */
+:root { font-family: Arial, Helvetica, sans-serif; color: #172b4d; background: #f5f7fb; }
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+a { cursor: pointer; }
+.legacy-page { min-height: 100vh; }
+.migration-error { max-width: 720px; margin: 4rem auto; padding: 2rem; border: 1px solid #e4a3a3; border-radius: 12px; background: #fff; }

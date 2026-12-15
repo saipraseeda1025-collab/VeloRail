@@ -1,7 +1,73 @@
-/* React application shell. Existing VeloRail page styles are loaded per route. */
-:root { font-family: Arial, Helvetica, sans-serif; color: #172b4d; background: #f5f7fb; }
-* { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
-a { cursor: pointer; }
-.legacy-page { min-height: 100vh; }
-.migration-error { max-width: 720px; margin: 4rem auto; padding: 2rem; border: 1px solid #e4a3a3; border-radius: 12px; background: #fff; }
+
+/* VeloRail React application shell */
+
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #172b4d;
+  background: #f5f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  cursor: pointer;
+}
+
+.legacy-page {
+  min-height: 100vh;
+}
+
+/* Loading screen */
+
+.velorail-loading {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: #f5f7fb;
+  color: #172b4d;
+  text-align: center;
+}
+
+.velorail-loading h2 {
+  margin: 18px 0 6px;
+  font-size: 26px;
+}
+
+.velorail-loading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.velorail-spinner {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #dbe4f0;
+  border-top-color: #078c79;
+  border-radius: 50%;
+  animation: velorail-spin 0.8s linear infinite;
+}
+
+@keyframes velorail-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.migration-error {
+  max-width: 720px;
+  margin: 4rem auto;
+  padding: 2rem;
+  border: 1px solid #e4a3a3;
+  border-radius: 12px;
+  background: #fff;
+}

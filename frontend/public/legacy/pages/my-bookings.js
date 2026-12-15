@@ -593,3 +593,7 @@ findButton.addEventListener("click", findBooking);
 if (localStorage.getItem("token")) {
     loadBookings();
 }
+// Make functions accessible to HTML onclick handlers
+window.simulateIndividualPayment = simulateIndividualPayment;
+window.simulateGroupPayment = simulateGroupPayment;
+window.cancelBooking = cancelBooking;

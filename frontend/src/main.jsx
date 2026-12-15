@@ -27,6 +27,7 @@ const PAGES = {
 };
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://velorail-backend.onrender.com/api';
+window.API_BASE_URL = API_BASE_URL;
 async function apiRequest(endpoint, options = {}) {
   const token = localStorage.getItem('token');
   const response = await fetch(`${API_BASE_URL}${endpoint}`, {

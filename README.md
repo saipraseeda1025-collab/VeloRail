@@ -1,73 +1,148 @@
-# VeloRail – One-day Java Full Stack MVP
+# VeloRail – Java Full Stack Project
 
-## Excel training requirements covered
-- Build a full-stack application
-- Create Spring Boot REST APIs
-- Implement frontend functions
-- Finalize and deploy
-- Docker basics
-- Frontend and backend deployment
-- Review deployment
+## Excel Training Requirements Covered
+- Build a full-stack application.
+- Develop Spring Boot REST APIs.
+- Implement frontend functionality.
+- Integrate frontend, backend and database.
+- Understand Docker fundamentals.
+- Deploy frontend and backend.
+- Test and review the deployment.
 
-## Requirements
+## Technical Requirements
 - Java 17+
 - Maven 3.9+
 - MySQL 8+
-- Docker Desktop (for Docker Compose)
+- Docker Desktop (Docker Compose)
 - Git and GitHub
 
-## Run locally without Docker
-1. Start MySQL and create database `velorail`.
-2. Update `backend/src/main/resources/application.properties` only if needed. By default it uses localhost:3306, database velorail, username root and password root. You can override DB_HOST, DB_PORT, DB_NAME, DB_USERNAME and DB_PASSWORD.
-3. In a terminal: `cd backend`
-4. Run: `mvn spring-boot:run`
-5. Open `frontend/index.html` in a browser. If browser restrictions block fetch, serve frontend with VS Code Live Server.
-6. Backend health check: `http://localhost:8080/api/health`
+## Running Locally Without Docker
 
-## Run with Docker
-From project root:
+1. Start MySQL and configure the `velorail` database.
+2. Update `backend/src/main/resources/application.properties` if required.
+3. Open a terminal and navigate to the backend folder:
+   `cd backend`
+4. Start the Spring Boot application:
+   `mvn spring-boot:run`
+5. Serve the frontend using VS Code Live Server.
+6. Verify the backend using:
+   `http://localhost:8080/api/health`
+
+## Running With Docker
+
+From the project root, execute:
+
 `docker compose up --build`
-Backend: `http://localhost:8080/api/health`
-Frontend can still be served using Live Server or deployed as a static site.
 
-## API endpoints
-- GET `/api/health`
-- POST `/api/admin/trains`
-- GET `/api/trains`
-- GET `/api/trains/search?source=Chennai&destination=Bengaluru`
-- POST `/api/bookings` body: `{"trainId":1,"passengerName":"Asha","amount":500}`
-- GET `/api/bookings`
-- POST `/api/bookings/{id}/cancel`
-- POST `/api/groups` body: `{"trainId":1,"passengerNames":["Asha","Ravi","Meena","John","Kiran"]}`
-- POST `/api/exchanges` body: `{"requesterBookingId":1,"targetBookingId":2}`
-- POST `/api/exchanges/{id}/respond?accept=true`
-- POST `/api/payments/{bookingId}/demo-success`
+- Backend: `http://localhost:8080/api/health`
+- Frontend: Serve using Live Server or deploy as a static website.
 
-## Member task split
-### Member 1 – Foundation
-Owns Train, Booking, repositories, RailwayService and train/booking endpoints. Deliver train search, seat allocation, cancellation and FIFO waitlist promotion.
-### Member 2 – Group and payment
-Owns GroupService and group booking API. Reuses RailwayService.book(). Deliver group code, passenger list, equal split, group discount and simulated payment status.
-### Member 3 – Smart passenger features
-Owns SeatExchange, ExchangeService and exchange endpoints. Reuses Booking entity. Deliver request, mutual acceptance/rejection and seat swap. Test waiting-list promotion with Member 1.
-### All members
-Frontend integration, API testing, Docker, deployment, README and presentation.
+## API Endpoints
 
-## Suggested one-day schedule
-- Hour 1: all members clone project, install tools, configure MySQL, run health endpoint.
-- Hours 2–3: Member 1 verifies train and booking APIs; Member 2/3 prepare their UI and review shared entities.
-- Hours 3–5: Member 2 completes group API; Member 3 completes exchange API and waitlist tests.
-- Hours 5–7: all integrate frontend and test end-to-end workflow.
-- Hours 7–8: Docker build, cloud deployment, smoke test and screenshots.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | Backend health check |
+| POST | `/api/admin/trains` | Add trains |
+| GET | `/api/trains` | Retrieve trains |
+| GET | `/api/trains/search` | Search trains |
+| POST | `/api/bookings` | Create ticket booking |
+| GET | `/api/bookings` | View bookings |
+| POST | `/api/bookings/{id}/cancel` | Cancel booking |
+| POST | `/api/groups` | Create group booking |
+| POST | `/api/exchanges` | Request seat exchange |
+| POST | `/api/exchanges/{id}/respond` | Accept or reject exchange |
+| POST | `/api/payments/{bookingId}/demo-success` | Simulate payment success |
 
-## Cloud deployment outline
-1. Push the root project to GitHub.
-2. Provision a managed MySQL database with a cloud provider. Record host, port, database, username, password and SSL requirements.
-3. Deploy backend as a Docker web service using `backend/Dockerfile` and root directory `backend` (or use root context if provider requires it). Configure `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`, and `PORT` environment variables. In Railway, set them as references to the MySQL service's MYSQLHOST, MYSQLPORT, MYSQLDATABASE, MYSQLUSER and MYSQLPASSWORD variables. Use the provider's JDBC URL format and SSL parameters.
-4. Deploy `frontend` as a static site on a static hosting service.
-5. In `frontend/app.js`, replace the default API URL with your deployed backend URL, for example `https://YOUR-BACKEND-HOST/api`, then redeploy frontend.
-6. For a proper final deployment, change `@CrossOrigin(origins="*")` to the exact frontend domain.
-7. Verify `/api/health`, add a train, search, book, group-book and exchange using the public frontend.
+## Member Task Distribution
 
-## Important demo limitations
-This is an academic MVP, not an Indian Railways integration. It does not access live train inventory or guarantee real-world waitlist confirmation. Payment status is simulated; no real money is collected. There is no user authentication/authorization in this compressed one-day build. Seat inventory is simplified and not journey-date/coach-specific. Do not use for real passengers or real payments. Before production use, add secure authentication, role checks, date-specific inventory, stronger transactional locking, payment gateway verification, audit logs, input validation and privacy controls.
+### Member 1 – Backend Development and Database Integration
+
+**Responsibilities:**
+- Develop the Spring Boot backend using Java 17.
+- Design Train, Booking and related entity models.
+- Implement repositories and service classes.
+- Develop train management and search REST APIs.
+- Implement individual ticket booking and cancellation.
+- Handle seat allocation and FIFO waiting-list promotion.
+- Configure MySQL database connectivity.
+- Support backend integration and API testing.
+
+**Major Deliverables:**
+- Train management and search.
+- Individual ticket booking.
+- Seat allocation and cancellation.
+- Waiting-list management.
+- Database integration.
+
+### Member 2 – Frontend Development and Smart Features
+
+**Responsibilities:**
+- Design and develop the frontend using HTML, CSS and JavaScript.
+- Implement user-facing pages and navigation.
+- Integrate frontend with Spring Boot REST APIs.
+- Develop group booking functionality.
+- Implement equal fare splitting and group discounts.
+- Develop smart seat exchange functionality.
+- Integrate simulated payment functionality.
+- Handle frontend validation and error messages.
+- Assist with deployment and end-to-end testing.
+
+**Major Deliverables:**
+- Responsive frontend.
+- Group booking and fare splitting.
+- Smart seat exchange.
+- Payment status integration.
+- Frontend-backend integration.
+
+### Responsibilities Shared by Both Members
+
+- GitHub repository management and code integration.
+- API testing and debugging.
+- Docker configuration and testing.
+- Frontend and backend deployment.
+- Database connectivity verification.
+- Final project testing, documentation and presentation.
+
+## Suggested Development Workflow
+
+| Phase | Activities |
+|---|---|
+| Phase 1 | Project setup, environment configuration and database connection |
+| Phase 2 | Backend API development and frontend design |
+| Phase 3 | Group booking and smart seat exchange implementation |
+| Phase 4 | Frontend-backend integration |
+| Phase 5 | API testing, debugging and validation |
+| Phase 6 | Docker configuration and cloud deployment |
+| Phase 7 | Final deployment verification and documentation |
+
+## Cloud Deployment Outline
+
+1. Push the complete project to GitHub.
+2. Configure a managed MySQL-compatible cloud database.
+3. Deploy the Spring Boot backend using Docker on a cloud hosting platform.
+4. Configure database environment variables:
+   - `DB_HOST`
+   - `DB_PORT`
+   - `DB_NAME`
+   - `DB_USERNAME`
+   - `DB_PASSWORD`
+   - `PORT`
+5. Configure the frontend API base URL to point to the deployed backend.
+6. Deploy the frontend using Vercel.
+7. Configure CORS to allow the deployed frontend domain.
+8. Verify the backend health endpoint and test all major application features.
+
+## Important Project Limitations
+
+VeloRail is an academic full-stack MVP and is not connected to the official Indian Railways reservation system.
+
+- It does not access live railway inventory.
+- Payment functionality is simulated; no real money is collected.
+- Seat availability and waiting-list management use simplified logic.
+- It is not intended for real-world passenger reservations.
+
+Future improvements could include secure authentication, role-based access control, journey-date-specific inventory, stronger transaction management, payment gateway integration, audit logs and enhanced data privacy.
+
+## Final Project Outcome
+
+Both members collaboratively developed VeloRail as a Java Full Stack application, covering backend development, frontend implementation, database integration, smart booking features, API integration, testing and cloud deployment.

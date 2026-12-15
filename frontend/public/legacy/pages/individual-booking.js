@@ -455,3 +455,5 @@ cancelButton.addEventListener("click", function() {
 // ============================================
 
 loadSelectedTrain();
+// Make payment function accessible to HTML onclick
+window.simulatePayment = simulatePayment;

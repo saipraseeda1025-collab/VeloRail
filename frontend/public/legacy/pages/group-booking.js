@@ -700,3 +700,5 @@ addPassenger();
 loadTrains();
 
 restoreLastGroupBooking();
+// Make group payment function accessible to HTML onclick
+window.simulateGroupPassengerPayment = simulateGroupPassengerPayment;

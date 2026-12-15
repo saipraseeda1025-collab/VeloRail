@@ -597,3 +597,7 @@ if (localStorage.getItem("token")) {
 window.simulateIndividualPayment = simulateIndividualPayment;
 window.simulateGroupPayment = simulateGroupPayment;
 window.cancelBooking = cancelBooking;
+// Make booking actions accessible to HTML onclick
+window.simulateIndividualPayment = simulateIndividualPayment;
+window.simulateGroupPayment = simulateGroupPayment;
+window.cancelBooking = cancelBooking;

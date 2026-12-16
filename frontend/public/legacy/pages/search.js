@@ -2,6 +2,7 @@
 // ============================================
 // VELORAIL - TRAIN SEARCH
 // Connected to Spring Boot Backend
+// Displays actual Schedule Management dates
 // ============================================
 
 // Safely display user-entered text
@@ -19,14 +20,44 @@ function escapeHTML(value) {
     });
 }
 
-// Format date and time
-function formatDateTime(dateTime) {
-    if (!dateTime) return "Not available";
+// Get train ID
+function getTrainId(train) {
+    return train.trainId ?? train.id;
+}
 
-    return new Date(dateTime).toLocaleString("en-IN", {
-        dateStyle: "medium",
-        timeStyle: "short"
+// Format journey date (YYYY-MM-DD)
+function formatJourneyDate(dateValue) {
+    if (!dateValue) return "Date not available";
+
+    const datePart = String(dateValue).substring(0, 10);
+    const parts = datePart.split("-");
+
+    if (parts.length !== 3) return "Date not available";
+
+    const [year, month, day] = parts;
+
+    const date = new Date(
+        Number(year),
+        Number(month) - 1,
+        Number(day)
+    );
+
+    if (isNaN(date.getTime())) {
+        return "Date not available";
+    }
+
+    return date.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
     });
+}
+
+// Format time (HH:mm)
+function formatTime(timeValue) {
+    if (!timeValue) return "Not available";
+
+    return String(timeValue).substring(0, 5);
 }
 
 // Get HTML elements
@@ -41,6 +72,11 @@ searchForm.addEventListener("submit", async function(event) {
     const source = document.getElementById("source").value.trim();
     const destination = document.getElementById("destination").value.trim();
 
+    if (!source || !destination) {
+        results.innerHTML = "<p>Please enter source and destination.</p>";
+        return;
+    }
+
     if (source.toLowerCase() === destination.toLowerCase()) {
         results.innerHTML = `
             <p class="error-message">
@@ -54,21 +90,54 @@ searchForm.addEventListener("submit", async function(event) {
 
     try {
 
-        const matchingTrains = await apiGet(
-            `/trains/search?source=${encodeURIComponent(source)}&destination=${encodeURIComponent(destination)}`
-        );
+        // Fetch matching trains and available schedules
+        const [matchingTrains, allSchedules] = await Promise.all([
 
-        displayTrains(matchingTrains);
+            apiGet(
+                `/trains/search?source=${encodeURIComponent(source)}&destination=${encodeURIComponent(destination)}`
+            ),
+
+            apiGet("/schedules")
+
+        ]);
+
+        if (!Array.isArray(matchingTrains) ||
+            !Array.isArray(allSchedules)) {
+            throw new Error("Invalid response received from backend.");
+        }
+
+        // Match trains with their schedules
+        const scheduledTrains = matchingTrains.flatMap(train => {
+
+            const trainId = getTrainId(train);
+
+            const matchingSchedules = allSchedules.filter(schedule =>
+                String(schedule.trainId) === String(trainId) &&
+                String(schedule.source).toLowerCase() === source.toLowerCase() &&
+                String(schedule.destination).toLowerCase() === destination.toLowerCase()
+            );
+
+            return matchingSchedules.map(schedule => ({
+                ...train,
+                journeyDate: schedule.journeyDate,
+                departure: schedule.departure,
+                arrival: schedule.arrival,
+                scheduleId: schedule.scheduleId
+            }));
+        });
+
+        displayTrains(scheduledTrains);
 
     } catch (error) {
 
         results.innerHTML = `
             <p class="error-message">
-                Unable to fetch trains. Please try again.
+                Unable to fetch trains or schedules.
+                Please try again.
             </p>
         `;
 
-        console.error(error);
+        console.error("Train search error:", error);
     }
 });
 
@@ -77,8 +146,8 @@ function displayTrains(trainList) {
 
     if (!trainList || trainList.length === 0) {
         results.innerHTML = `
-            <h3>No trains found</h3>
-            <p>Try another source and destination.</p>
+            <h3>No scheduled trains found</h3>
+            <p>Try another source and destination, or check Schedule Management.</p>
         `;
         return;
     }
@@ -106,14 +175,16 @@ function displayTrains(trainList) {
                     <div class="journey-details">
 
                         <div>
-                            <h4>${escapeHTML(formatDateTime(train.departureTime))}</h4>
+                            <h4>${escapeHTML(formatJourneyDate(train.journeyDate))}</h4>
+                            <p>${escapeHTML(formatTime(train.departure))}</p>
                             <p>${escapeHTML(train.source)}</p>
                         </div>
 
                         <div class="journey-line">━━━━━━➜</div>
 
                         <div>
-                            <h4>${escapeHTML(formatDateTime(train.arrivalTime))}</h4>
+                            <h4>${escapeHTML(formatJourneyDate(train.journeyDate))}</h4>
+                            <p>${escapeHTML(formatTime(train.arrival))}</p>
                             <p>${escapeHTML(train.destination)}</p>
                         </div>
 
@@ -133,7 +204,7 @@ function displayTrains(trainList) {
 
                         <button
                             class="book-button"
-                            data-train-id="${escapeHTML(train.trainId)}">
+                            data-train-id="${escapeHTML(getTrainId(train))}">
                             Book Now
                         </button>
 

@@ -111,7 +111,7 @@ public class ScheduleService {
         }
     }
 
-    // Create a new schedule
+    // Create a new schedule - ADMIN ONLY
     @Transactional
     public Schedule createSchedule(
             Long trainId,
@@ -144,20 +144,15 @@ public class ScheduleService {
         return scheduleRepository.save(schedule);
     }
 
-    // Get all schedules
+    // Get all schedules - AUTHENTICATED USERS
     @Transactional(readOnly = true)
     public List<Schedule> getAllSchedules() {
-
-        checkAdmin();
-
         return scheduleRepository.findAll();
     }
 
-    // Get schedule by ID
+    // Get schedule by ID - AUTHENTICATED USERS
     @Transactional(readOnly = true)
     public Schedule getScheduleById(Long scheduleId) {
-
-        checkAdmin();
 
         return scheduleRepository.findById(scheduleId)
                 .orElseThrow(() ->
@@ -165,16 +160,13 @@ public class ScheduleService {
                                 "Schedule not found."));
     }
 
-    // Get schedules by journey date
+    // Get schedules by journey date - AUTHENTICATED USERS
     @Transactional(readOnly = true)
     public List<Schedule> getSchedulesByDate(LocalDate date) {
-
-        checkAdmin();
-
         return scheduleRepository.findByJourneyDate(date);
     }
 
-    // Update an existing schedule
+    // Update an existing schedule - ADMIN ONLY
     @Transactional
     public Schedule updateSchedule(
             Long scheduleId,
@@ -211,7 +203,7 @@ public class ScheduleService {
         return scheduleRepository.save(schedule);
     }
 
-    // Delete a schedule
+    // Delete a schedule - ADMIN ONLY
     @Transactional
     public void deleteSchedule(Long scheduleId) {
 
